@@ -21,12 +21,14 @@ To build the system, under the directory ocaml-ci/, just
 ### Local Test
 
 
+
 ##### Start a data store:
 Using the executable *store_server.native*, suppose we want the data store to listen to the port 8888:
 
     ./store_server.native http://127.0.0.1:8888
 
 This command will create a new directory for the data store *$HOME/ci-store*, or you can also use the current working directory by giving `-t` option
+
 
 
 ##### start the master:
@@ -37,10 +39,12 @@ Using the executable *master.native*, and the address and port number of data st
 Using the option `-f` to clean up all the objects, unfinished jobs, worker tokens in the data store before starting the master, using option `--ip` and `--port` to specify master's address and port number other than the default ones
 
 
+
 ##### submit build job:
 If master resides with default address and port number, and we want to build *cohttp*
 
     curl -X POST http://127.0.0.1:8080/package/cohttp
+
 
 
 ##### start worker:
