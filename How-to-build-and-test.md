@@ -71,4 +71,4 @@ Using the executable "worker.native", it has three required arguments, ip:port o
 
         ./worker.native http://127.0.0.1:8080 http://127.0.0.1:8888 worker2
 
-Each worker will create its own local data store to save its objects of completed jobs and objects fetched from remote central store for previous jobs, the store will be in the directory */ci-worker*id**, *id* will be assigned by the master, by using option `-f`, clean up the contents in local store before start working.
+Each worker will create its own local data store to save its objects of completed jobs and objects fetched from remote central store for previous jobs, the store will be in the directory */ci-worker**id***, **id** will be assigned by the master, by using option `-f`, clean up the contents in local store before start working.
