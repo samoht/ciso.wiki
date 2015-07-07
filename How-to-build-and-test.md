@@ -48,35 +48,27 @@ If master resides with default address and port number, and we want to build *co
 
 
 ##### start worker:
-Using the executable "worker.native", it has three required arguments, ip:port of master, ip:port of data store, and the opam root directory relative to $HOME where we want the opam build to happen
+Using the executable "worker.native", it has three required arguments, ip:port of master, ip:port of data store, and the opam switch within default opam root directory where we want the jobs to be done
 
 * With one worker and the default opam root directory scenario:
 
         opam switch --alias-of=4.01.0 worker
         eval `opam config env`
-        opam install ocamlfind
-        ./worker.native http://127.0.0.1:8080 http://127.0.0.1:8888 .opam
+        ./worker.native http://127.0.0.1:8080 http://127.0.0.1:8888 worker
 
-    :warning: Having a new clean switch with ocamlfind installed is important, or your working switch may be totally messed up
 
 * with multiple workers, suppose we want two workers
 
-        cd
-        touch .ci_lock
-        export OPAMROOT=$HOME/.worker1
-        opam init
-        opam install ocmalfind
-        export OPAMROOT=$HOME/.worker2
-        opam init
-        opam install ocamlfind
-        unset OPAMROOT
+        opam switch --alias-of=4.01.0 worker1
+        opam switch --alias-of=4.01.0 worker2
+        opam-switch-eval system
 
     The command to start the first worker:
 
-        ./worker.native http://127.0.0.1:8080 http://127.0.0.1:8888 .worker1
+        ./worker.native http://127.0.0.1:8080 http://127.0.0.1:8888 worker1
 
    For the second worker:
 
-        ./worker.native http://127.0.0.1:8080 http://127.0.0.1:8888 .worker2
+        ./worker.native http://127.0.0.1:8080 http://127.0.0.1:8888 worker2
 
-Each worker will create its own local data store to save its objects of completed jobs, so by default it will  create a new directory for the local store. By using option `-t`, you can use the current working directory as a temporary test directory. By using option `-f`, clean up the contents in local store.
+Each worker will create its own local data store to save its objects of completed jobs and objects fetched from data store from previous jobs, the store will be in the directory /worker<id>, <id> will be assigned by the master, by using option `-f`, clean up the contents in local store before start working.
